@@ -29,7 +29,7 @@ void main()
 
 // Constant Values ~Begin
    const  int MAX_POINT_LIGHTS = 5;
-
+   const int MAX_SPOT_LIGHTS = 8;
 // Constant Values ~End
 
 in vec2 v_uv;
@@ -59,15 +59,25 @@ struct PointLight
 
 };
 
+struct SpotLight
+{
+   PointLight Base;
+   vec3 spotLightDirection;
+   float cutoff;
+};
+
 struct Material
 {
    float SpecularIntensity;
    float Shiny;
 };
 uniform int pointLightCount;
+uniform int spotLightCount;
 
 uniform DirectionalLight directionalLight;
 uniform PointLight pointLight[MAX_POINT_LIGHTS];
+
+uniform SpotLight spotLight[MAX_SPOT_LIGHTS];
 
 uniform Material material;
 
@@ -132,8 +142,45 @@ vec4 DirectionalLightColor()
   return ColorbyLight(directionalLight.Base,directionalLight.Direction);
 }
 
+// spot Light Begin
+
+
+vec4 CurrentSpotLightColor(SpotLight light)
+{
+   // color , cutoff , attenuation ,fadeoff
+
+   // cutoff
+   vec3 lightdir = normalize(FragPosition - light.Base.Position);
+   float dist = length(FragPosition - light.Base.Position);
+   float currentvalue = dot(normalize(light.spotLightDirection),lightdir);
+   if( currentvalue <= light.cutoff) return vec4(0.f);
+
+   // color , atten
+  vec4 lightcolor = ColorbyLight(light.Base.Base,lightdir);
+  float atten = attenuation(light.Base.a,light.Base.b,light.Base.c,dist);
+
+  // fade off
+  float fadeoff = (currentvalue - light.cutoff)/(1 - light.cutoff); 
+  
+  return lightcolor*atten*fadeoff;
+}
+
+vec4 SpotLightsColor()
+{
+   vec4 finalSpotLightColor = vec4(0.f);
+  
+    for(int i = 0;i < spotLightCount;i++)
+	{
+	   finalSpotLightColor+=CurrentSpotLightColor(spotLight[i]);
+	}
+
+	return finalSpotLightColor;
+}
+
+// spot Light End
+
 
 void main()
 {
-   Color = texture(u_slot,2*v_uv) * (PointLightsColor()+DirectionalLightColor());
+   Color = texture(u_slot,2*v_uv) * (PointLightsColor()+DirectionalLightColor()+SpotLightsColor());
 }

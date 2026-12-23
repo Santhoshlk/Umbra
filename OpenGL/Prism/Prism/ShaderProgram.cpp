@@ -5,8 +5,10 @@
 
 #include "DirectionalLight.h"
 #include "PointLight.h"
+#include "SpotLight.h"
 
 static const unsigned int MAX_POINT_LIGHTS = 5;
+static const unsigned int MAX_SPOT_LIGHTS = 8;
 
 #pragma region ShaderClass
 unsigned int ShaderProgram::CompileShader(unsigned int ShaderType, const std::string& Shader)
@@ -269,5 +271,16 @@ UsePointLights(PointLight pointlight[], unsigned int n)
         pointlight[i].UseLight(*this,static_cast<int>(i));
     }
     SetUniform1i("pointLightCount",static_cast<int>(n));
+}
+
+void ShaderProgram::UseSpotLights(SpotLight spotlight[], unsigned int n)
+{
+    if (n > MAX_SPOT_LIGHTS) n = MAX_SPOT_LIGHTS;
+
+    for (unsigned int i = 0;i<n;i++)
+    {
+        spotlight[i].UseLight(*this,static_cast<int>(i));
+    }
+SetUniform1i("spotLightCount", static_cast<int>(n));
 }
 #pragma endregion

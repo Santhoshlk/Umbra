@@ -89,6 +89,11 @@ glm::vec3 Camera::GetViewPosition() const
     return Cameraposition;
 }
 
+glm::vec3 Camera::GetViewDirection() const
+{
+    return front;
+}
+
 glm::mat4 Camera::GetViewMatrix()
 {
     return glm::lookAt(Cameraposition,Cameraposition+front,up);

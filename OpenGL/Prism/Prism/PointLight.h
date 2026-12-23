@@ -4,6 +4,7 @@
 class PointLight :
     public LightBase
 {
+protected:
     glm::vec3 Position;
     float a, b, c;
 public:

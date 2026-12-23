@@ -14,6 +14,7 @@
 #include "DirectionalLight.h"
 #include "Material.h"
 #include "PointLight.h"
+#include "SpotLight.h"
 
 
 //**External Linked Libs Start**//
@@ -31,9 +32,9 @@
 ///Define Max Number of Directional Lights Below 
 constexpr unsigned int MAX_DIRECTIONAL_LIGHTS = 5;
 ///Define Max Number of Point Lights Below 
-constexpr unsigned int MAX_POINT_LIGHTS = 5;
+static const unsigned int MAX_POINT_LIGHTS = 5;
 ///Define Max Number of SpotLights Below 
-constexpr unsigned int MAX_SPOT_LIGHTS = 5;
+static const unsigned int MAX_SPOT_LIGHTS = 8;
 ///
 
 
@@ -291,7 +292,13 @@ int main(void)
          PointLight(glm::vec3(2.0f, 0.0f, 1.5f), glm::vec4(0.1f, 1.0f, 0.2f, 1.0f), 0.0f, 1.6f, 0.0075f, 0.045f, 1.0f)
      };
 
-     Shaders[0]->UsePointLights(pointLights,2);
+     SpotLight spotLights[1] =
+     {
+         SpotLight(glm::vec3(0.0f, -1.0f, 0.0f), 20.0f,
+                   glm::vec3(3.5f, 3.0f, 0.0f), glm::vec4(1.0f, 0.0f, 0.0f, 1.0f),
+                   0.0f, 2.0f, 0.032f, 0.09f, 1.0f)
+     };
+    
      //NOTE :
         // Make Arrays of max lights if needed and do pass in
 
@@ -319,12 +326,15 @@ int main(void)
           
             glm::mat4 view = camera.GetViewMatrix();
             r = glm::rotate_slow(r, degtoradians * 0.5f, glm::vec3(0.f, 1.f, 0.f));
-            glm::mat4 model = t * r;
+            glm::mat4 model = t;
+
+            spotLights[0].SetFlash(camera.GetViewPosition(),camera.GetViewDirection());
 
             Shaders[0]->SetUniformMat4("u_proj",proj);
             Shaders[0]->SetUniformMat4("u_view", view);
             Shaders[0]->SetUniformMat4("u_model",model);
             Shaders[0]->SetUniform3f("u_viewpos",camera.GetViewPosition().x,camera.GetViewPosition().y,camera.GetViewPosition().z);
+            Shaders[0]->UseSpotLights(spotLights, 1);
 
             renderer.Draw(meshobjs[0]->getVertexArray(),meshobjs[0]->getIndexBuffer(),*Shaders[0]);
             renderer.Draw(meshobjs[1]->getVertexArray(), meshobjs[1]->getIndexBuffer(), *Shaders[0]);
@@ -342,5 +352,7 @@ int main(void)
     meshobjs.clear();
     Shaders.clear();
     glfwTerminate();
+
+
 
 }

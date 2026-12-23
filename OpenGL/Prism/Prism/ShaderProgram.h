@@ -7,6 +7,7 @@
 
 class DirectionalLight;
 class PointLight; 
+class SpotLight;
 
 
 
@@ -73,6 +74,8 @@ public:
     void UseDirectionalLights(DirectionalLight directionalLight[], unsigned int n);
 
     void UsePointLights(PointLight pointlight[], unsigned int n);
+
+    void UseSpotLights(SpotLight spotlight[],unsigned int n);
 
 #pragma endregion
 };
