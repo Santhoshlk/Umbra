@@ -111,13 +111,13 @@
       <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
-      <AdditionalIncludeDirectories>D:\ExternalLibraries\GLEW\include;D:\ExternalLibraries\GLFW\include;D:\ExternalLibraries\GLMlibrary;$(ProjectDir)Vendor;$(ProjectDir)Vendor/ImGUI;$(ProjectDir)Vendor/ImGUI/Backend;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>D:\ExternalLibraries\GLEW\include;D:\ExternalLibraries\GLFW\include;D:\ExternalLibraries\GLMlibrary;$(ProjectDir)Vendor;$(ProjectDir)Vendor/ImGUI;$(ProjectDir)Vendor/ImGUI/Backend;$(ProjectDir)Vendor/Assimp/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <AdditionalLibraryDirectories>D:\ExternalLibraries\GLEW\lib\Release\x64;D:\ExternalLibraries\GLFW\lib-vc2022;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
-      <AdditionalDependencies>glew32.lib;glfw3.lib;opengl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalLibraryDirectories>D:\ExternalLibraries\GLEW\lib\Release\x64;D:\ExternalLibraries\GLFW\lib-vc2022;D:\ExternalLibraries\Assimp;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>glew32.lib;glfw3.lib;opengl32.lib;assimp-vc145-mtd.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>

@@ -15,7 +15,8 @@
 #include "Material.h"
 #include "PointLight.h"
 #include "SpotLight.h"
-
+#include <Assimp/Importer.hpp>
+#include <Assimp/version.h>
 
 //**External Linked Libs Start**//
 
@@ -132,7 +133,10 @@ void PopulateAveragesOfNormals(float vertices[],unsigned int indices[],int Uniqu
 int main(void)
 {
     // extension name 
+    Assimp::Importer Importer;
 
+    std::cout << "Assimp version:" << aiGetVersionMajor() << "." << aiGetVersionMinor() << std::endl;
+    std::cout << "Can Load FBX:" << Importer.IsExtensionSupported(".fbx") << std::endl;
 
     // init glfw
     if (!glfwInit())
@@ -340,6 +344,8 @@ int main(void)
             renderer.Draw(meshobjs[1]->getVertexArray(), meshobjs[1]->getIndexBuffer(), *Shaders[0]);
             lasttime = now;
 
+            
+            glfwSwapInterval(0);
             
             glfwSwapBuffers(mainwindow);
         }
