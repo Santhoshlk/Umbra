@@ -289,7 +289,7 @@ int main(void)
 
 
         ///Lighting Used
-     DirectionalLight directional_light(glm::vec3(1.f,0.f,0.f),glm::vec4(1.f,1.f,1.f,1.f), 0.05f, 0.1f);
+     DirectionalLight directional_light(glm::vec3(1.f,0.f,0.f),glm::vec4(1.f,1.f,1.f,1.f), 1.f, 1.f);
      directional_light.UseLight(*Shaders[0]);
      PointLight pointLights[2] =
      {
@@ -310,7 +310,7 @@ int main(void)
        /// Lighting used
        
     
-
+     Model carModel(R"(D:\Rendering\OpenGL\Prism\Prism\assets\Model\LaFerrari\laferrari.gltf)");
 
         //Material Used
      Material BrickMaterial(4.f,32.f);
@@ -343,13 +343,16 @@ int main(void)
             Shaders[0]->SetUniform3f("u_viewpos",camera.GetViewPosition().x,camera.GetViewPosition().y,camera.GetViewPosition().z);
             Shaders[0]->UseSpotLights(spotLights, 1);
 
-          
-            renderer.Draw(meshobjs[0]->getVertexArray(),meshobjs[0]->getIndexBuffer(),*Shaders[0]);
+            carModel.RenderModel(&renderer, Shaders[0].get());
+            Shaders[0]->SetUniform1i("u_slot", 0);
+            /*renderer.Draw(meshobjs[0]->getVertexArray(),meshobjs[0]->getIndexBuffer(),*Shaders[0]);*/
             renderer.Draw(meshobjs[1]->getVertexArray(), meshobjs[1]->getIndexBuffer(), *Shaders[0]);
             lasttime = now;
 
-            
+           
             glfwSwapInterval(0);
+
+            std::cout << "The FPS is :" << (int)(1 / deltatime) << std::endl;
             
             glfwSwapBuffers(mainwindow);
         }

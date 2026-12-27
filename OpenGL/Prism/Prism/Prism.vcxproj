@@ -132,10 +132,13 @@
       <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
       <LanguageStandard>stdcpp20</LanguageStandard>
+      <AdditionalIncludeDirectories>D:\ExternalLibraries\GLEW\include;D:\ExternalLibraries\GLFW\include;D:\ExternalLibraries\GLMlibrary;$(ProjectDir)Vendor;$(ProjectDir)Vendor/ImGUI;$(ProjectDir)Vendor/ImGUI/Backend;$(ProjectDir)Vendor/Assimp/;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalLibraryDirectories>D:\ExternalLibraries\GLEW\lib\Release\x64;D:\ExternalLibraries\GLFW\lib-vc2022;D:\ExternalLibraries\Assimp\Release;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalDependencies>glew32.lib;glfw3.lib;opengl32.lib;assimp-vc145-mt.lib;%(AdditionalDependencies)</AdditionalDependencies>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -163,6 +166,7 @@
     <ClCompile Include="Texture.cpp" />
     <ClCompile Include="Vendor\ImGUI\Backend\ImGUI_GLFW_Setup_Example.cpp">
       <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="'$(Configuration)|$(Platform)'=='Release|x64'">true</ExcludedFromBuild>
     </ClCompile>
     <ClCompile Include="Vendor\ImGUI\Backend\imgui_impl_glfw.cpp" />
     <ClCompile Include="Vendor\ImGUI\Backend\imgui_impl_opengl3.cpp" />
