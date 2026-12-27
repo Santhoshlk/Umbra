@@ -48,13 +48,13 @@ void Model::LoadMesh( const aiMesh* CurrentMesh, const aiScene* scene)
         if (CurrentMesh->mTextureCoords[0])
         {
             // the u have valid text coords
-            vertices.insert(vertices.end(), { CurrentMesh->mTextureCoords[0][i].x ,CurrentMesh->mVertices[i].y });
+            vertices.insert(vertices.end(), { CurrentMesh->mTextureCoords[0][i].x ,CurrentMesh->mTextureCoords[0][i].y });
         }
         else
         {
             vertices.insert(vertices.end(), { 0.f,0.f });
         }
-        vertices.insert(vertices.end(),{ CurrentMesh->mNormals[i].x,CurrentMesh->mVertices[i].y ,CurrentMesh->mVertices[i].z });
+        vertices.insert(vertices.end(),{ CurrentMesh->mNormals[i].x,CurrentMesh->mNormals[i].y,CurrentMesh->mNormals[i].z });
     }
 
     // u need the ibo indices
@@ -74,6 +74,8 @@ void Model::LoadMesh( const aiMesh* CurrentMesh, const aiScene* scene)
     layout.PushBuffers(0,3,GL_FLOAT,false,0);
     layout.PushBuffers(1, 2, GL_FLOAT, false,sizeof(float)*3);
     layout.PushBuffers(2, 3, GL_FLOAT, false, sizeof(float) * 5);
+
+
 
 
 
