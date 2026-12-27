@@ -1,5 +1,1 @@
-﻿  Main.cpp
-D:\Rendering\OpenGL\Prism\Prism\Main.cpp(250,61): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
-D:\Rendering\OpenGL\Prism\Prism\Main.cpp(251,68): warning C4267: 'argument': conversion from 'size_t' to 'unsigned int', possible loss of data
-D:\Rendering\OpenGL\Prism\Prism\Main.cpp(321,30): warning C4244: '=': conversion from 'double' to 'float', possible loss of data
-  Prism.vcxproj -> D:\Rendering\OpenGL\Prism\x64\Debug\Prism.exe
+﻿  Prism.vcxproj -> D:\Rendering\OpenGL\Prism\x64\Debug\Prism.exe

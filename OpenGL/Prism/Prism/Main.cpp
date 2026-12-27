@@ -15,8 +15,8 @@
 #include "Material.h"
 #include "PointLight.h"
 #include "SpotLight.h"
-#include <Assimp/Importer.hpp>
-#include <Assimp/version.h>
+#include <assimp/Importer.hpp>
+#include <assimp/version.h>
 
 //**External Linked Libs Start**//
 
