@@ -7,22 +7,25 @@
 #include <assimp/scene.h>
 #include <assimp/postprocess.h>
 
+
 #include "Mesh.h"
 #include <memory>
 #include "Texture.h"
 
+class ShaderProgram;
+class Renderer;
 
 class Model
 {
-   
+    std::string  parentpath;
 
     std::vector<std::unique_ptr<Mesh>> Meshes;
     std::vector<std::unique_ptr<Texture>>Textures;
     std::vector<unsigned int> MeshTextureId;
 
-    void LoadNode(const aiNode* currentNode,const aiScene* scene);
-    void LoadMesh( const aiMesh* Mesh, const aiScene* scene);
-    void LoadMaterial();
+    void LoadNode(const aiNode* currentNode, const aiScene* scene);
+    void LoadMesh(const aiMesh* Mesh, const aiScene* scene);
+    void LoadMaterial(const aiScene* scene);
 
 public:
 
@@ -31,11 +34,10 @@ public:
     Model(const std::string& filepath);
 
 
-    void LoadMesh();
-    void RenderMesh();
-    void CleanMesh();
+
+    void RenderModel(const Renderer* renderer, ShaderProgram* Shader);
+    void CleanModel();
 
     ~Model();
 
 };
-

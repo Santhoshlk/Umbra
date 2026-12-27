@@ -10,21 +10,24 @@ private:
     int m_Width;
     unsigned char* m_Buffer;
     std::string m_filepath;
-  
+
     // u can store things for sampling
     int m_Height, m_Depth;
 
+    bool bLoaded = false;
+
 public:
 
-    Texture( const std::string& filepath ,  int InterpolationFilter = GL_LINEAR , int WrapFilter = GL_REPEAT);
+    Texture(const std::string& filepath, int InterpolationFilter = GL_LINEAR, int WrapFilter = GL_REPEAT);
 
     void Bind(unsigned int slot = 0) const;
 
     Texture(const Texture& s) = delete;
-    Texture& operator = (const Texture &s) = delete;
+    Texture& operator = (const Texture& s) = delete;
+
+    bool isLoaded() const;
 
     void UnBind() const;
 
     ~Texture();
 };
-

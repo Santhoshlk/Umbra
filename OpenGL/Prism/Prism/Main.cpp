@@ -350,7 +350,7 @@ int main(void)
             glfwSwapBuffers(mainwindow);
         }
 
-        MarbleTexture.reset();
+        
         
     }
     // clean them before contex it dead
