@@ -17,6 +17,7 @@
 #include "SpotLight.h"
 #include <assimp/Importer.hpp>
 #include <assimp/version.h>
+#include "Model.h"
 
 //**External Linked Libs Start**//
 
@@ -307,6 +308,8 @@ int main(void)
         // Make Arrays of max lights if needed and do pass in
 
        /// Lighting used
+       
+    
 
 
         //Material Used
@@ -340,6 +343,7 @@ int main(void)
             Shaders[0]->SetUniform3f("u_viewpos",camera.GetViewPosition().x,camera.GetViewPosition().y,camera.GetViewPosition().z);
             Shaders[0]->UseSpotLights(spotLights, 1);
 
+          
             renderer.Draw(meshobjs[0]->getVertexArray(),meshobjs[0]->getIndexBuffer(),*Shaders[0]);
             renderer.Draw(meshobjs[1]->getVertexArray(), meshobjs[1]->getIndexBuffer(), *Shaders[0]);
             lasttime = now;
