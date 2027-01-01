@@ -32,7 +32,7 @@ public:
 
     Model() = default;
 
-    Model(const std::string& filepath,const std::string& defaultPath = R"("D:\Rendering\OpenGL\Prism\Prism\assets\Default\white.png")");
+    Model(const std::string& filepath,const std::string& defaultPath = R"(D:\Rendering\OpenGL\Prism\Prism\assets\Default\black.png)");
 
 
 

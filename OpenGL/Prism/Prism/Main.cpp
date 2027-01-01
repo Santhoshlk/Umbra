@@ -16,9 +16,7 @@
 #include "PointLight.h"
 #include "SpotLight.h"
 #include <assimp/Importer.hpp>
-#include <assimp/version.h>
 #include "Model.h"
-#include <filesystem>
 
 //**External Linked Libs Start**//
 
@@ -43,7 +41,7 @@ static const unsigned int MAX_SPOT_LIGHTS = 8;
 
 
 
-const unsigned int width = 1500, height = 750;
+static int width = 1500, height = 750;
 
 const float degtoradians = std::numbers::pi_v<float>/180.f;
 
@@ -83,6 +81,7 @@ glm::mat4 perspeciveProjection(float anglefov,float width,float height,float zne
    return arr;
 }
 
+#pragma region populateAverageNormals
 void PopulateAveragesOfNormals(float vertices[],unsigned int indices[],int UniqueIndices,int v_count, int i_count,int sides)
 {
     // which holds all our normals
@@ -129,16 +128,13 @@ void PopulateAveragesOfNormals(float vertices[],unsigned int indices[],int Uniqu
     }
 
 }
-
+#pragma endregion
 
 
 int main(void)
 {
-    // extension name 
-    Assimp::Importer Importer;
+#pragma region Setup
 
-    std::cout << "Assimp version:" << aiGetVersionMajor() << "." << aiGetVersionMinor() << std::endl;
-    std::cout << "Can Load FBX:" << Importer.IsExtensionSupported(".fbx") << std::endl;
 
     // init glfw
     if (!glfwInit())
@@ -153,9 +149,15 @@ int main(void)
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
     glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
+   
+    GLFWmonitor* monitor = glfwGetPrimaryMonitor();
+    const GLFWvidmode* videomode = glfwGetVideoMode(monitor);
 
     // now create the window
-    mainwindow = glfwCreateWindow(width,height,"Main Window",NULL,NULL);
+    width = videomode->width;
+    height = videomode->height;
+
+    mainwindow = glfwCreateWindow(width,height,"Main Window",nullptr,nullptr);
 
     if (!mainwindow)
     {
@@ -170,10 +172,7 @@ int main(void)
     // set the window the current context
     glfwMakeContextCurrent(mainwindow);
 
-    // camera Creation 
-    
-    Camera camera(mainwindow);
-
+  
 
 
 
@@ -186,26 +185,14 @@ int main(void)
         glfwTerminate();
         return 1;
     }
-
+#pragma endregion
 
     // now create the viewport
     glViewport(0, 0, bufferwidth, bufferheight);
     {
 
-        std::array<float, 32> vertices = {
-            // x      y      z      u     v      nx    ny    nz
-            -1.0f, -1.0f,  0.0f,   0.0f, 0.0f,   0.0f, 0.0f, 0.0f,   // 0: left
-             0.0f,  1.0f,  0.0f,   0.5f, 1.0f,   0.0f, 0.0f, 0.0f,   // 1: top
-             0.0f, -1.0f,  1.0f,   0.5f, 0.0f,   0.0f, 0.0f, 0.0f,   // 2: front
-             1.0f, -1.0f,  0.0f,   1.0f, 0.0f,   0.0f, 0.0f, 0.0f,   // 3: right
-        };
-
-        std::array<unsigned int, 12> indices = {
-            0, 1, 2,   // Face 1: left, top, front
-            2, 1, 3,   // Face 2: front, top, right
-            3, 1, 0,   // Face 3: right, top, left
-            0, 2, 3    // Face 4 (bottom): left, front, right
-        };
+      
+#pragma region Objects 
 
         std::array<float, 32> floorVertices = {
             //  x       y       z        u     v       nx    ny    nz
@@ -219,26 +206,6 @@ int main(void)
             0, 1, 2,    // Triangle 1: back left, front left, front right
             2, 3, 0     // Triangle 2: front right, back right, back left
         };
-
-        std::unique_ptr<Mesh> obj1 = std::make_unique<Mesh>();
-
-        BufferLayout layout;
-        layout.PushBuffers(0, 3, GL_FLOAT, false, 0);
-        layout.PushBuffers(1, 2, GL_FLOAT, false, 3 * sizeof(float));
-        layout.PushBuffers(2, 3, GL_FLOAT, false, 5 * sizeof(float));
-
-       
-
-
-        // now process the avg normals
-        PopulateAveragesOfNormals(vertices.data(), indices.data(), 4, 32, 12, 3);
-
-
-
-        obj1->AddBuffer(vertices.data(), 60 * sizeof(float),layout);
-        obj1->AddIndices(indices.data(), 12 * sizeof(unsigned int));
-
-        meshobjs.push_back(std::move(obj1));
 
 
         std::unique_ptr<Mesh> obj2 = std::make_unique<Mesh>();
@@ -254,42 +221,38 @@ int main(void)
 
         meshobjs.emplace_back(std::move(obj2));
 
-        // shader program
+        Model carModel(R"(D:\Rendering\OpenGL\Prism\Prism\assets\Model\FerrariGT3\scene.gltf)");
+#pragma endregion
         
-        std::unique_ptr<ShaderProgram> shader = std::make_unique<ShaderProgram>("LightShader.glsl");
 
-        Shaders.push_back(std::move(shader));
-
-        Shaders[0]->Bind();
-
-        // u can create ur translate etc
-        glm::mat4 r(1.f);
-
-        r = glm::rotate_slow(r,degtoradians*45.f,glm::vec3(0.f,1.f,0.f));
-
-        glm::mat4 t(1.f);
-
-        // t = glm::translate(t, glm::vec3(0.25f,0.f,0.f));
-
-       
-        // glm::mat4 proj = glm::perspective(glm::radians(60.f),(float)width/(float)height,0.1f,100.f);
-
-        camera.InitializeCamera(glm::vec3(0.f, 0.f, 3.f), glm::vec3(0.f, 0.f, -1.f), 5.f, 0.25f, -90.f, 0.f);
+      
 
 
-     auto proj = perspeciveProjection(degtoradians* 45.f,width,height,0.1f,100.f);
+#pragma region Shaders Textures Materials
+
+     std::unique_ptr<ShaderProgram> shader = std::make_unique<ShaderProgram>("LightShader.glsl");
+
+     Shaders.push_back(std::move(shader));
+
+     Shaders[0]->Bind();
 
         // Here Do the textures
-    
+     std::unique_ptr<Texture> MarbleTexture = std::make_unique<Texture>(R"(D:\Rendering\OpenGL\Prism\Prism\assets\Textures\Floor\garage_floor_diff_2k.jpg)",GL_NEAREST_MIPMAP_NEAREST,GL_REPEAT);
 
- ;
+     MarbleTexture->Bind(0);
+     Shaders[0]->SetUniform1i("u_slot",0);
      // u Have bound texture u have loaded it and bound it and send it 
-     glm::vec4 Color(1.f, 1.f, 1.f, 1.f);
-     glm::vec3 Direction(1.f, 0.f, 0.f);
 
 
-        ///Lighting Used
-     DirectionalLight directional_light(glm::vec3(1.f,0.f,0.f),glm::vec4(1.f,1.f,1.f,1.f), 1.f, 1.f);
+        //Material Used
+     Material BrickMaterial(4.f, 32.f);
+     BrickMaterial.UseMaterial(*Shaders[0]);
+ 
+#pragma endregion
+
+      
+#pragma region Lighting
+     DirectionalLight directional_light(glm::vec3(1.f,0.f,0.f),glm::vec4(1.f,1.f,1.f,1.f), 0.2f, 1.f);
      directional_light.UseLight(*Shaders[0]);
      PointLight pointLights[2] =
      {
@@ -300,29 +263,41 @@ int main(void)
      SpotLight spotLights[1] =
      {
          SpotLight(glm::vec3(0.0f, -1.0f, 0.0f), 20.0f,
-                   glm::vec3(3.5f, 3.0f, 0.0f), glm::vec4(1.0f, 0.0f, 0.0f, 1.0f),
+                   glm::vec3(3.5f, 3.0f, 0.0f), glm::vec4(1.0f, 1.0f, 1.0f, 1.0f),
                    0.0f, 2.0f, 0.032f, 0.09f, 1.0f)
      };
     
-     //NOTE :
-        // Make Arrays of max lights if needed and do pass in
+#pragma endregion
 
-       /// Lighting used
-       
-     std::filesystem::path path = std::filesystem::current_path();
-     std::string carpath = path.string() + "/assets/Model/FerrariGT3/scene.gltf";
-     Model carModel(carpath);
-
-        //Material Used
-     Material BrickMaterial(4.f,32.f);
-     BrickMaterial.UseMaterial(*Shaders[0]);
     
+ 
+
+ 
+
+#pragma region camera 
+
+     Camera camera(mainwindow);
+
+     camera.InitializeCamera(glm::vec3(0.f, 0.f, 3.f), glm::vec3(0.f, 0.f, -1.f), 5.f, 0.25f, -90.f, 0.f);
+
+     auto proj = perspeciveProjection(degtoradians * 45.f, width, height, 0.1f, 100.f);
+
+#pragma endregion
+
+
+#pragma region matrices
+
      glm::mat4 model(1.f);
+     glm::mat4 trans(1.f);
+     trans = glm::translate(trans, glm::vec3(0.f, -0.89f, 0.f));
 
-     model = glm::scale(model,glm::vec3(100.f,100.f,100.f));
+#pragma endregion
 
+
+
+
+#pragma region Render
         Renderer renderer;
-
 
         while (!glfwWindowShouldClose(mainwindow))
         {
@@ -337,40 +312,38 @@ int main(void)
             camera.HandleKeys(deltatime);
           
             glm::mat4 view = camera.GetViewMatrix();
-           
+          
             
 
             spotLights[0].SetFlash(camera.GetViewPosition(),camera.GetViewDirection());
-
             Shaders[0]->SetUniformMat4("u_proj",proj);
             Shaders[0]->SetUniformMat4("u_view", view);
-            Shaders[0]->SetUniformMat4("u_model",model);
+           
             Shaders[0]->SetUniform3f("u_viewpos",camera.GetViewPosition().x,camera.GetViewPosition().y,camera.GetViewPosition().z);
             Shaders[0]->UseSpotLights(spotLights, 1);
 
+            model = trans*glm::scale(model, glm::vec3(100.f));
+            Shaders[0]->SetUniformMat4("u_model", model);
             carModel.RenderModel(&renderer, Shaders[0].get());
-         
+
+            model = glm::mat4(1.f);
+            MarbleTexture->Bind(0);
             Shaders[0]->SetUniform1i("u_slot", 0);
-          
-            renderer.Draw(meshobjs[1]->getVertexArray(), meshobjs[1]->getIndexBuffer(), *Shaders[0]);
+            Shaders[0]->SetUniformMat4("u_model", model);
+            renderer.Draw(meshobjs[0]->getVertexArray(), meshobjs[0]->getIndexBuffer(), *Shaders[0]);
             lasttime = now;
 
            
             glfwSwapInterval(0);
-
-            
             glfwSwapBuffers(mainwindow);
         }
-
-        
-        
+#pragma endregion
+        MarbleTexture.reset();
     }
-    // clean them before contex it dead
-   
+
     meshobjs.clear();
     Shaders.clear();
     glfwTerminate();
-
 
 
 }

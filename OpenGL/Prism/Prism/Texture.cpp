@@ -11,7 +11,7 @@ Texture::Texture(const std::string& filepath, int InterpolationFilter, int WrapF
 
     if (!m_Buffer)
     {
-        std::cout << "The File did not load properly" << stbi_failure_reason() << std::endl;
+        std::cout << "The File did not load properly:" << stbi_failure_reason() <<"The File Path:"<<filepath<< std::endl;
         bLoaded = false;
         return;
     }

@@ -111,7 +111,7 @@ void Model::LoadMaterial(const aiScene* scene)
             // u have some textures
             aiString path;
             // untill first material only
-            if (material->GetTexture(aiTextureType_DIFFUSE, 0, &path) == AI_SUCCESS)
+            if (material->GetTexture(aiTextureType_DIFFUSE , 0, &path) == AI_SUCCESS)
             {
                 std::filesystem::path currentfilepath = path.C_Str();
                 std::string filename = currentfilepath.filename().string();
