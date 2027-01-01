@@ -182,5 +182,5 @@ vec4 SpotLightsColor()
 
 void main()
 {
-   Color = texture(u_slot,2*v_uv) * (PointLightsColor()+DirectionalLightColor()+SpotLightsColor());
+   Color = texture(u_slot,v_uv) * (PointLightsColor()+DirectionalLightColor()+SpotLightsColor());
 }

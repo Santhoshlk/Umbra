@@ -18,6 +18,7 @@
 #include <assimp/Importer.hpp>
 #include <assimp/version.h>
 #include "Model.h"
+#include <filesystem>
 
 //**External Linked Libs Start**//
 
@@ -279,10 +280,9 @@ int main(void)
      auto proj = perspeciveProjection(degtoradians* 45.f,width,height,0.1f,100.f);
 
         // Here Do the textures
-     std::unique_ptr<Texture> MarbleTexture = std::make_unique<Texture>(R"(D:\Rendering\OpenGL\Prism\Prism\assets\brick.png)",GL_NEAREST_MIPMAP_NEAREST,GL_REPEAT);
+    
 
-     MarbleTexture->Bind(0);
-     Shaders[0]->SetUniform1i("u_slot",0);
+ ;
      // u Have bound texture u have loaded it and bound it and send it 
      glm::vec4 Color(1.f, 1.f, 1.f, 1.f);
      glm::vec3 Direction(1.f, 0.f, 0.f);
@@ -309,15 +309,20 @@ int main(void)
 
        /// Lighting used
        
-    
-     Model carModel(R"(D:\Rendering\OpenGL\Prism\Prism\assets\Model\LaFerrari\laferrari.gltf)");
+     std::filesystem::path path = std::filesystem::current_path();
+     std::string carpath = path.string() + "/assets/Model/FerrariGT3/scene.gltf";
+     Model carModel(carpath);
 
         //Material Used
      Material BrickMaterial(4.f,32.f);
      BrickMaterial.UseMaterial(*Shaders[0]);
     
+     glm::mat4 model(1.f);
+
+     model = glm::scale(model,glm::vec3(100.f,100.f,100.f));
 
         Renderer renderer;
+
 
         while (!glfwWindowShouldClose(mainwindow))
         {
@@ -332,8 +337,8 @@ int main(void)
             camera.HandleKeys(deltatime);
           
             glm::mat4 view = camera.GetViewMatrix();
-            r = glm::rotate_slow(r, degtoradians * 0.5f, glm::vec3(0.f, 1.f, 0.f));
-            glm::mat4 model = t;
+           
+            
 
             spotLights[0].SetFlash(camera.GetViewPosition(),camera.GetViewDirection());
 
@@ -344,15 +349,15 @@ int main(void)
             Shaders[0]->UseSpotLights(spotLights, 1);
 
             carModel.RenderModel(&renderer, Shaders[0].get());
+         
             Shaders[0]->SetUniform1i("u_slot", 0);
-            /*renderer.Draw(meshobjs[0]->getVertexArray(),meshobjs[0]->getIndexBuffer(),*Shaders[0]);*/
+          
             renderer.Draw(meshobjs[1]->getVertexArray(), meshobjs[1]->getIndexBuffer(), *Shaders[0]);
             lasttime = now;
 
            
             glfwSwapInterval(0);
 
-            std::cout << "The FPS is :" << (int)(1 / deltatime) << std::endl;
             
             glfwSwapBuffers(mainwindow);
         }

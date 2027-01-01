@@ -18,6 +18,7 @@ class Renderer;
 class Model
 {
     std::string  parentpath;
+    std::string defaultfilepath;
 
     std::vector<std::unique_ptr<Mesh>> Meshes;
     std::vector<std::unique_ptr<Texture>>Textures;
@@ -31,7 +32,7 @@ public:
 
     Model() = default;
 
-    Model(const std::string& filepath);
+    Model(const std::string& filepath,const std::string& defaultPath = R"("D:\Rendering\OpenGL\Prism\Prism\assets\Default\white.png")");
 
 
 

@@ -6,16 +6,18 @@
 
 
 
-Model::Model(const std::string& filepath)
+Model::Model(const std::string& filepath, const std::string& defaultPath)
 {
     Assimp::Importer importer;
-    const aiScene* scene = importer.ReadFile(filepath.c_str(), aiProcess_Triangulate | aiProcess_FlipUVs | aiProcess_GenSmoothNormals | aiProcess_PreTransformVertices);
+    const aiScene* scene = importer.ReadFile(filepath.c_str(), aiProcess_Triangulate   |aiProcess_GenSmoothNormals | aiProcess_PreTransformVertices);
 
     if (!scene)
     {
         std::cout << "The Model Importation failed with error message :" << importer.GetErrorString() << std::endl;
         return;
     }
+
+    defaultfilepath = defaultPath;
 
     LoadNode(scene->mRootNode, scene);
 
@@ -136,7 +138,7 @@ void Model::LoadMaterial(const aiScene* scene)
         else
         {
             // Write Case For Default Texture loading
-            auto currentTexture = std::make_unique<Texture>(R"(D:\Rendering\OpenGL\Prism\Prism\assets\brick.png)");
+            auto currentTexture = std::make_unique<Texture>(defaultfilepath);
             Textures[i] = std::move(currentTexture);
         }
 
