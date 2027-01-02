@@ -21,6 +21,7 @@
 //**External Linked Libs Start**//
 
 //~Begin Interface glm
+#include "Logger.h"
 #include "glm/glm.hpp"
 #include "glm/gtc/matrix_transform.hpp"
 //~End Interface glm
@@ -133,6 +134,7 @@ void PopulateAveragesOfNormals(float vertices[],unsigned int indices[],int Uniqu
 
 int main(void)
 {
+    Logger::LogRefresh();
 #pragma region Setup
 
 
